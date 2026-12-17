@@ -29,7 +29,7 @@ export default function Header({ count }) {
     <header className="site-header">
       <div className="container site-header__inner">
         <Link to="/" className="site-header__logo">
-          ПОРТ<span>.</span>
+          donkedMouse<span>.</span>
         </Link>
         <nav className="site-nav" aria-label="Основная навигация">
           {menu()}

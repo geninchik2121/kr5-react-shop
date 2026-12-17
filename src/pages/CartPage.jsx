@@ -12,7 +12,7 @@ export default function CartPage({
   error,
   retry,
 }) {
-  const [code, setCode] = useState(promo ? "PORT10" : "");
+  const [code, setCode] = useState(promo ? "DONKED10" : "");
   const [message, setMessage] = useState(promo ? "Скидка 10% применена." : "");
   const { subtotal, discount, total } = cartTotals(cart, products, promo);
   const adjust = (id, delta) =>
@@ -117,14 +117,14 @@ export default function CartPage({
               id="promo"
               value={code}
               onChange={(e) => setCode(e.target.value)}
-              placeholder="PORT10"
+              placeholder="DONKED10"
             />
           </div>
           <button
             type="button"
             className="button button--outline"
             onClick={() => {
-              const valid = code.trim().toUpperCase() === "PORT10";
+              const valid = ["DONKED10", "PORT10"].includes(code.trim().toUpperCase());
               setPromo(valid);
               setMessage(
                 valid ? "Скидка 10% применена." : "Промокод не найден.",

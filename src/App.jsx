@@ -40,7 +40,7 @@ export default function App() {
   useEffect(() => {
     window.scrollTo(0, 0);
     document.title =
-      "ПОРТ — " +
+      "donkedMouse — " +
       (location.pathname === "/"
         ? "Главная"
         : location.pathname.startsWith("/catalog")
@@ -124,7 +124,7 @@ export default function App() {
         <div className="container footer-inner">
           <div>
             <Link to="/" className="site-header__logo">
-              ПОРТ<span>.</span>
+              donkedMouse<span>.</span>
             </Link>
             <p>Учебный магазин компьютерной периферии.</p>
           </div>
@@ -132,7 +132,7 @@ export default function App() {
             <Link to="/help">Доставка и оплата</Link>
             <Link to="/order">Связаться с нами</Link>
           </div>
-          <p>© 2026 ПОРТ · Учебный проект</p>
+          <p>© 2026 donkedMouse · Учебный проект</p>
         </div>
       </footer>
     </>
