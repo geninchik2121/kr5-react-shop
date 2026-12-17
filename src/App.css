@@ -211,7 +211,7 @@ main {
 .mobile-menu {
   display: none;
 }
-@media (max-width: 599px) {
+@media (max-width: 767px) {
   .site-header__inner {
     flex-direction: row;
     align-items: center;
@@ -325,4 +325,18 @@ main {
   .skeleton {
     animation: none;
   }
+}
+
+.footer-top {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-align: left;
+  justify-self: start;
+}
+.footer-top:hover {
+  color: var(--color-primary-dark);
 }

@@ -5,6 +5,7 @@ export default function Header({ count }) {
     ["/catalog", "Каталог"],
     ["/cart", "Корзина"],
     ["/order", "Заявка"],
+    ["/contacts", "Контакты"],
     ["/help", "Помощь"],
   ];
   const menu = () => (

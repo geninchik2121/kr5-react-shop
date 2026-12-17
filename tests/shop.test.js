@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   filterProducts,
+  relatedProducts,
   cartTotals,
   addItem,
   cleanCart,
@@ -30,6 +31,14 @@ test("поиск, категория, наличие и сортировка н�
     ids,
   );
   assert.equal(filterProducts(products, { search: "абракадабра" }).length, 0);
+});
+test("похожие товары — та же категория, без текущей модели", () => {
+  const current = products.find((p) => p.id === 1);
+  assert.deepEqual(
+    relatedProducts(products, current).map((p) => p.id),
+    [2, 3],
+  );
+  assert.equal(relatedProducts([], current).length, 0);
 });
 test("корзина: добавление, количество и скидка", () => {
   let cart = addItem([], 1);

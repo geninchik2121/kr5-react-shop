@@ -14,6 +14,8 @@ import ProductPage from "./pages/ProductPage.jsx";
 import CartPage from "./pages/CartPage.jsx";
 import OrderPage from "./pages/OrderPage.jsx";
 import HelpPage from "./pages/HelpPage.jsx";
+import ContactsPage from "./pages/ContactsPage.jsx";
+import ThanksPage from "./pages/ThanksPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import "./App.css";
 export default function App() {
@@ -39,17 +41,22 @@ export default function App() {
   const location = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
+    const titles = {
+      "/": "Главная",
+      "/catalog": "Каталог",
+      "/cart": "Корзина",
+      "/order": "Заявка",
+      "/contacts": "Контакты",
+      "/help": "Помощь",
+      "/thanks": "Подтверждение заявки",
+    };
     document.title =
       "donkedMouse — " +
-      (location.pathname === "/"
-        ? "Главная"
-        : location.pathname.startsWith("/catalog")
+      (titles[location.pathname] ||
+        (location.pathname.startsWith("/catalog/") ||
+        location.pathname.startsWith("/category/")
           ? "Каталог"
-          : location.pathname === "/cart"
-            ? "Корзина"
-            : location.pathname === "/order"
-              ? "Заявка"
-              : "Магазин");
+          : "Страница не найдена"));
   }, [location.pathname]);
   useEffect(() => {
     const controller = new AbortController();
@@ -104,7 +111,7 @@ export default function App() {
           />
           <Route
             path="/catalog/:productId"
-            element={<ProductPage onAdd={onAdd} />}
+            element={<ProductPage products={products} onAdd={onAdd} />}
           />
           <Route
             path="/order"
@@ -117,6 +124,8 @@ export default function App() {
             }
           />
           <Route path="/help" element={<HelpPage />} />
+          <Route path="/contacts" element={<ContactsPage />} />
+          <Route path="/thanks" element={<ThanksPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
@@ -130,7 +139,14 @@ export default function App() {
           </div>
           <div>
             <Link to="/help">Доставка и оплата</Link>
-            <Link to="/order">Связаться с нами</Link>
+            <Link to="/contacts">Связаться с нами</Link>
+            <button
+              type="button"
+              className="footer-top"
+              onClick={() => window.scrollTo({ top: 0 })}
+            >
+              Наверх ↑
+            </button>
           </div>
           <p>© 2026 donkedMouse · Учебный проект</p>
         </div>

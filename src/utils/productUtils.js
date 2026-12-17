@@ -26,6 +26,12 @@ export function filterProducts(
     return [...result].sort((a, b) => a.title.localeCompare(b.title));
   return result;
 }
+// Другие модели той же категории, без текущего товара.
+export function relatedProducts(products, product) {
+  return products.filter(
+    (p) => p.category === product.category && p.id !== product.id,
+  );
+}
 export function cartTotals(cart, products, promo) {
   const subtotal = cart.reduce(
     (sum, row) =>

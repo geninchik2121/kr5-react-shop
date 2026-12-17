@@ -26,6 +26,9 @@ export default function CartPage({
   if (loading || error) return <Status {...{ loading, error, retry }} />;
   return (
     <>
+      <nav className="breadcrumbs" aria-label="Хлебные крошки">
+        <Link to="/">Главная</Link> / Корзина
+      </nav>
       <div className="page-heading">
         <h1>Корзина</h1>
         <p>Управляйте количеством товаров и применяйте скидку.</p>
@@ -124,7 +127,9 @@ export default function CartPage({
             type="button"
             className="button button--outline"
             onClick={() => {
-              const valid = ["DONKED10", "PORT10"].includes(code.trim().toUpperCase());
+              const valid = ["DONKED10", "PORT10"].includes(
+                code.trim().toUpperCase(),
+              );
               setPromo(valid);
               setMessage(
                 valid ? "Скидка 10% применена." : "Промокод не найден.",

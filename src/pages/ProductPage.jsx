@@ -3,12 +3,21 @@ import { Link, useParams } from "react-router-dom";
 import { getProductById } from "../api/productsApi.js";
 import { ProductImage } from "../components/ProductCard.jsx";
 import Status from "../components/Status.jsx";
-import { categories, rub } from "../utils/productUtils.js";
-export default function ProductPage({ onAdd }) {
+import DeliveryDialog from "../components/DeliveryDialog.jsx";
+import ProductList from "../components/ProductList.jsx";
+import { categories, rub, relatedProducts } from "../utils/productUtils.js";
+export default function ProductPage({ products, onAdd }) {
   const { productId } = useParams();
-  return <ProductDetails key={productId} id={productId} onAdd={onAdd} />;
+  return (
+    <ProductDetails
+      key={productId}
+      id={productId}
+      products={products}
+      onAdd={onAdd}
+    />
+  );
 }
-function ProductDetails({ id, onAdd }) {
+function ProductDetails({ id, products, onAdd }) {
   const [p, setP] = useState(null),
     [loading, setLoading] = useState(true),
     [error, setError] = useState(""),
@@ -49,6 +58,7 @@ function ProductDetails({ id, onAdd }) {
         </Link>
       </div>
     );
+  const related = relatedProducts(products, p);
   return (
     <>
       <nav className="breadcrumbs" aria-label="Хлебные крошки">
@@ -84,6 +94,7 @@ function ProductDetails({ id, onAdd }) {
             >
               Оставить заявку
             </Link>
+            <DeliveryDialog />
           </div>
           <p role="status" className="cart-notice">
             {notice}
@@ -92,7 +103,12 @@ function ProductDetails({ id, onAdd }) {
       </section>
       <section className="section">
         <h2>Характеристики</h2>
-        <div className="table-wrapper">
+        <div
+          className="table-wrapper"
+          tabIndex={0}
+          role="region"
+          aria-label="Таблица характеристик"
+        >
           <table className="spec-table">
             <caption>Параметры {p.title}</caption>
             <thead>
@@ -106,6 +122,8 @@ function ProductDetails({ id, onAdd }) {
                 ["Категория", categories[p.category]],
                 ["Модель", p.title],
                 ["Характеристики", p.spec],
+                ["Рейтинг", `${p.rating} / 5`],
+                ["Наличие", p.isAvailable ? "В наличии" : "Под заказ"],
                 ["Гарантия", "12 месяцев"],
               ].map(([label, value]) => (
                 <tr key={label}>
@@ -117,6 +135,12 @@ function ProductDetails({ id, onAdd }) {
           </table>
         </div>
       </section>
+      {related.length > 0 && (
+        <section className="section" aria-labelledby="related-heading">
+          <h2 id="related-heading">Смотрите также</h2>
+          <ProductList products={related} onAdd={onAdd} />
+        </section>
+      )}
     </>
   );
 }

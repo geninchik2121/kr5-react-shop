@@ -22,9 +22,16 @@ export default function HomePage({ products, onAdd, loading, error, retry }) {
             <Link to="/catalog" className="button">
               Открыть каталог →
             </Link>
-            <Link to="/help" className="button button--hero">
-              Помощь с выбором
-            </Link>
+            <button
+              type="button"
+              className="button button--hero"
+              disabled={loading || Boolean(error)}
+              onClick={() =>
+                document.getElementById("popular")?.scrollIntoView()
+              }
+            >
+              Популярное
+            </button>
           </div>
         </div>
         <div className="hero__visual">
@@ -70,7 +77,7 @@ export default function HomePage({ products, onAdd, loading, error, retry }) {
               ))}
             </div>
           </section>
-          <section className="section">
+          <section className="section" id="popular">
             <div className="section__heading">
               <h2>Популярные товары</h2>
               <Link to="/catalog">Смотреть все →</Link>
@@ -98,6 +105,15 @@ export default function HomePage({ products, onAdd, loading, error, retry }) {
             <p>Соберите корзину и подготовьте учебную заявку.</p>
           </article>
         </div>
+      </section>
+      <section className="help-banner">
+        <div>
+          <h2>Не знаете, что выбрать?</h2>
+          <p>Расскажите о задачах — поможем собрать подходящий комплект.</p>
+        </div>
+        <Link className="button" to="/order?product=other">
+          Оставить заявку
+        </Link>
       </section>
     </>
   );

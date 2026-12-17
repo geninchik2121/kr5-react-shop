@@ -11,7 +11,8 @@ export default function OrderPage({ products }) {
     }),
     [errors, setErrors] = useState({}),
     [sending, setSending] = useState(false),
-    [message, setMessage] = useState("");
+    [message, setMessage] = useState(""),
+    [prepared, setPrepared] = useState(false);
   const update = (name, value) => {
     const next = { ...values, [name]: value };
     setValues(next);
@@ -29,6 +30,7 @@ export default function OrderPage({ products }) {
       next.product = "Выберите товар из списка.";
     setErrors(next);
     setMessage("");
+    setPrepared(false);
     if (Object.keys(next).length) {
       document.getElementById(Object.keys(next)[0])?.focus();
       return;
@@ -39,6 +41,7 @@ export default function OrderPage({ products }) {
       setMessage(
         "Заявка успешно подготовлена. Данные не отправлялись на сервер.",
       );
+      setPrepared(true);
       setValues({ ...initialForm });
       setErrors({});
     } catch {
@@ -64,6 +67,9 @@ export default function OrderPage({ products }) {
   );
   return (
     <>
+      <nav className="breadcrumbs" aria-label="Хлебные крошки">
+        <Link to="/">Главная</Link> / Заявка
+      </nav>
       <div className="page-heading">
         <h1>Оформить заявку</h1>
         <p>Демонстрационная форма. Вводите только тестовые данные.</p>
@@ -132,17 +138,24 @@ export default function OrderPage({ products }) {
                 {message}
               </p>
             )}
+            {prepared && (
+              <Link to="/thanks" state={{ prepared: true }}>
+                Посмотреть подтверждение →
+              </Link>
+            )}
             <button className="button" type="submit" disabled={sending}>
               {sending ? "Подготавливаем…" : "Подготовить заявку"}
             </button>
           </form>
         </section>
-        <aside className="panel">
+        <aside className="panel order-summary">
           <h2>Что дальше?</h2>
-          <p>
-            После проверки полей приложение имитирует создание заявки без
-            запроса к серверу.
-          </p>
+          <ol>
+            <li>Выбираете устройство.</li>
+            <li>Заполняете форму.</li>
+            <li>Получаете подтверждение учебной заявки.</li>
+          </ol>
+          <p>Приложение имитирует обработку заявки без запроса к серверу.</p>
           <Link to="/catalog">← Вернуться в каталог</Link>
         </aside>
       </div>
